@@ -35,6 +35,14 @@ export default function HudStatusBar({ activeSection }: { activeSection: string 
       role="status"
       aria-label="System status bar"
     >
+      <img
+        src="https://d2xsxph8kpxj0f.cloudfront.net/310519663298995484/U6HsdytG8m7XV6mdwJ3Apu/moses-logo_eb58265e.png"
+        alt=""
+        className="w-4 h-4 invert opacity-60"
+        width={16}
+        height={16}
+        aria-hidden="true"
+      />
       <span className="flex items-center gap-1.5">
         <span className="w-1.5 h-1.5 rounded-full bg-[#00FF41] status-live" aria-hidden="true" />
         <span className="text-[#00FF41]">SYS.ONLINE</span>

@@ -19,9 +19,19 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
           {/* Brand */}
           <div>
-            <h3 className="font-sans text-lg font-bold text-[#E0E0E0] mb-2">
-              MOSES
-            </h3>
+            <div className="flex items-center gap-3 mb-2">
+              <img
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663298995484/U6HsdytG8m7XV6mdwJ3Apu/moses-logo_eb58265e.png"
+                alt="Moses Digital Engine Logo"
+                className="w-8 h-8 invert"
+                width={32}
+                height={32}
+                decoding="async"
+              />
+              <h3 className="font-sans text-lg font-bold text-[#E0E0E0]">
+                MOSES
+              </h3>
+            </div>
             <p className="font-mono text-[11px] text-[#8A8A8A] leading-relaxed mb-4">
               {MANIFEST.profile.tagline}
             </p>

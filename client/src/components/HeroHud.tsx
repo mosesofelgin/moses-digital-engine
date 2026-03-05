@@ -118,10 +118,20 @@ export default function HeroHud() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            {/* Index number */}
-            <span className="font-mono text-[11px] text-[#00FF41]/50 tracking-[0.3em] uppercase mb-4 block">
-              001 — Command Center
-            </span>
+            {/* Logo + Index */}
+            <div className="flex items-center gap-4 mb-4">
+              <img
+                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663298995484/U6HsdytG8m7XV6mdwJ3Apu/moses-logo_eb58265e.png"
+                alt="Moses Digital Engine Logo"
+                className="w-10 h-10 sm:w-12 sm:h-12 invert"
+                width={48}
+                height={48}
+                decoding="async"
+              />
+              <span className="font-mono text-[11px] text-[#00FF41]/50 tracking-[0.3em] uppercase">
+                001 — Command Center
+              </span>
+            </div>
 
             {/* Name */}
             <h1 className="font-sans text-5xl sm:text-7xl lg:text-8xl font-bold text-[#E0E0E0] tracking-tight leading-[0.9] mb-2">

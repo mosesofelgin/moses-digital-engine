@@ -2,10 +2,12 @@
  * Design: Obsidian Data-Stream | Accent: #00FF41 | Font: Space Mono
  * P1: Form validation with error states, 44px touch targets
  * P2: 0.5px glow borders, 200ms transitions
+ * v1.2: Submits to backend via tRPC → stores in DB + emails wtgexodus@gmail.com
  */
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
+import { trpc } from "@/lib/trpc";
 
 type InquiryType = "music" | "ai-strategy" | "education" | null;
 
@@ -14,6 +16,7 @@ interface FormData {
   email: string;
   type: InquiryType;
   message: string;
+  organization: string;
 }
 
 interface FormErrors {
@@ -33,9 +36,20 @@ export default function ContactNode() {
     email: "",
     type: null,
     message: "",
+    organization: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+
+  const submitMutation = trpc.contact.submit.useMutation({
+    onSuccess: () => {
+      setSubmitted(true);
+      toast.success("Transmission sent successfully.");
+    },
+    onError: (err) => {
+      toast.error(err.message || "Transmission failed. Please try again.");
+    },
+  });
 
   const inquiryTypes = [
     { id: "music" as const, label: "MUSIC BOOKING", icon: "♫", desc: "Live performance, features, production" },
@@ -70,30 +84,16 @@ export default function ContactNode() {
 
   const handleSubmit = useCallback(() => {
     if (!validateStep3()) return;
+    if (!formData.type) return;
 
-    // Build mailto link as a functional fallback (no backend)
-    const subject = encodeURIComponent(
-      `[${formData.type?.toUpperCase()}] Inquiry from ${formData.name}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nType: ${formData.type}\n\nMessage:\n${formData.message}`
-    );
-    const mailtoLink = `mailto:contact@newcovenantenterprises.com?subject=${subject}&body=${body}`;
-
-    // Store form data in sessionStorage as backup
-    sessionStorage.setItem(
-      "moses-contact-submission",
-      JSON.stringify({ ...formData, timestamp: new Date().toISOString() })
-    );
-
-    setSubmitted(true);
-    toast.success("Transmission queued. Opening email client...");
-
-    // Open mailto after a brief delay
-    setTimeout(() => {
-      window.open(mailtoLink, "_self");
-    }, 1500);
-  }, [formData, validateStep3]);
+    submitMutation.mutate({
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      category: formData.type,
+      message: formData.message.trim(),
+      organization: formData.organization.trim() || undefined,
+    });
+  }, [formData, validateStep3, submitMutation]);
 
   return (
     <section id="contact" className="relative py-24 sm:py-32 overflow-hidden" role="region" aria-label="Contact Form">
@@ -131,13 +131,13 @@ export default function ContactNode() {
                 TRANSMISSION SENT
               </h3>
               <p className="font-mono text-sm text-[#8A8A8A] mb-4">
-                Your request has been routed. Expect a response within 48 hours.
+                Your request has been stored and routed. Expect a response within 48 hours.
               </p>
               <button
                 onClick={() => {
                   setSubmitted(false);
                   setStep(1);
-                  setFormData({ name: "", email: "", type: null, message: "" });
+                  setFormData({ name: "", email: "", type: null, message: "", organization: "" });
                   setErrors({});
                 }}
                 className="font-mono text-xs text-[#00FF41]/60 hover:text-[#00FF41] transition-colors min-h-[44px] px-4"
@@ -306,6 +306,23 @@ export default function ContactNode() {
                         </span>
                       )}
                     </div>
+                    <div>
+                      <label htmlFor="contact-org" className="font-mono text-[10px] text-[#8A8A8A] tracking-widest uppercase block mb-2">
+                        ORGANIZATION <span className="text-[#8A8A8A]/40">(OPTIONAL)</span>
+                      </label>
+                      <input
+                        id="contact-org"
+                        type="text"
+                        value={formData.organization}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, organization: e.target.value }))}
+                        className="w-full bg-[#0A0A0A] px-4 py-3 font-mono text-sm text-[#E0E0E0] focus:outline-none transition-colors duration-200 placeholder:text-[#8A8A8A]/30 min-h-[44px]"
+                        style={{
+                          border: "1px solid rgba(0, 255, 65, 0.2)",
+                          boxShadow: "0 0 4px rgba(0, 255, 65, 0.02)",
+                        }}
+                        placeholder="Company or organization name"
+                      />
+                    </div>
                     <div className="flex gap-3 pt-4">
                       <button
                         onClick={() => setStep(1)}
@@ -358,6 +375,11 @@ export default function ContactNode() {
                       <div>
                         EMAIL: <span className="text-[#E0E0E0]">{formData.email}</span>
                       </div>
+                      {formData.organization && (
+                        <div>
+                          ORG: <span className="text-[#E0E0E0]">{formData.organization}</span>
+                        </div>
+                      )}
                     </div>
                     <div>
                       <label htmlFor="contact-message" className="font-mono text-[10px] text-[#8A8A8A] tracking-widest uppercase block mb-2">
@@ -402,14 +424,15 @@ export default function ContactNode() {
                       </button>
                       <button
                         onClick={handleSubmit}
-                        className="flex-1 px-4 py-2.5 font-mono text-xs text-[#00FF41] hover:bg-[#00FF41]/20 transition-colors duration-200 tracking-wider min-h-[44px]"
+                        disabled={submitMutation.isPending}
+                        className="flex-1 px-4 py-2.5 font-mono text-xs text-[#00FF41] hover:bg-[#00FF41]/20 transition-colors duration-200 tracking-wider min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
                         style={{
                           border: "1px solid rgba(0, 255, 65, 0.4)",
                           boxShadow: "0 0 8px rgba(0, 255, 65, 0.06)",
                           background: "rgba(0, 255, 65, 0.08)",
                         }}
                       >
-                        TRANSMIT →
+                        {submitMutation.isPending ? "TRANSMITTING..." : "TRANSMIT →"}
                       </button>
                     </div>
                   </div>

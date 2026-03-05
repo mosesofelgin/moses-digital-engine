@@ -31,3 +31,15 @@
 - [ ] Keyboard Tab navigation through all sections
 - [ ] Focus-visible styles with #00FF41 accent
 - [ ] WCAG 2.1 AA contrast compliance
+
+## v1.2.0 — Database, Email, and Logo
+
+- [x] Resolve merge conflicts from web-db-user upgrade (preserve custom Home.tsx and App.tsx)
+- [x] Create contacts table in database schema
+- [x] Build tRPC API endpoint for contact form submissions
+- [x] Send email notification to wtgexodus@gmail.com on form submission
+- [x] Notify owner via built-in notification system on new contact
+- [x] Update ContactNode form to submit via tRPC API
+- [x] Add brand logo (ice cream cone) throughout the site (hero, footer, status bar)
+- [x] Write vitest tests for contact submission (9 tests passing)
+- [ ] Push to GitHub
