@@ -1,0 +1,101 @@
+{
+  "profile": {
+    "name": "William Thomas Gibson II",
+    "alias": "Moses",
+    "tagline": "Architect of the New Covenant",
+    "location": "Elgin, IL / Chicago",
+    "mission": "Bridging the gap between Sonic Architecture and AI Systems."
+  },
+  "nodes": [
+    {
+      "id": "culture",
+      "title": "Music",
+      "url": "https://moses.manus.space/music",
+      "status": "Streaming",
+      "primary_video": "https://youtu.be/BN9Nofut4ho",
+      "description": "Exploration of blessings, momentum, and Bronzeville's Black Metropolis."
+    },
+    {
+      "id": "identity",
+      "title": "Who is Moses",
+      "url": "https://whoismoses.manus.space/",
+      "status": "Active",
+      "primary_video": "https://youtu.be/xn0KdOotyTI",
+      "description": "A 10-year journey from Mount Pisgah to AI leadership."
+    },
+    {
+      "id": "innovation",
+      "title": "AI Business",
+      "url": "https://aifirstbusiness.manus.space/",
+      "status": "Consulting",
+      "focus": "MIT-certified strategy and high school AI education labs.",
+      "description": "MIT-certified AI strategy, education programs, and business transformation."
+    },
+    {
+      "id": "engine",
+      "title": "GitHub / Source",
+      "url": "https://github.com/mosesofelgin",
+      "status": "Building",
+      "featured_repo": "same-page-project",
+      "description": "Open-source projects, digital infrastructure, and code authority."
+    },
+    {
+      "id": "strategy",
+      "title": "Work",
+      "url": "https://moses.manus.space/work",
+      "status": "Legacy",
+      "description": "AI literacy, design, and digital build-out practice."
+    }
+  ],
+  "theme": {
+    "background": "#000000",
+    "accent": "#00FF41",
+    "accentDim": "#00CC33",
+    "surface": "#0A0A0A",
+    "surfaceLight": "#141414",
+    "text": "#E0E0E0",
+    "textMuted": "#8A8A8A",
+    "typography": "Space Mono, monospace",
+    "ui_style": "HUD / Terminal"
+  },
+  "catalogue": [
+    { "title": "Bathseba", "year": 2026, "type": "EP" },
+    { "title": "Dedication", "year": 2026, "type": "MIXTAPE" },
+    { "title": "Dominion", "year": 2025, "type": "PROJECT" },
+    { "title": "New Genesis", "year": 2022, "type": "PROJECT" },
+    { "title": "If I Wrote A Mixtape", "year": 2020, "type": "MIXTAPE" }
+  ],
+  "credentials": {
+    "institution": "Massachusetts Institute of Technology",
+    "school": "MIT Sloan School of Management",
+    "certification": "Artificial Intelligence: Implications for Business Strategy",
+    "company": "New Covenant Enterprises",
+    "students_taught": "100+",
+    "curriculum_weeks": 6
+  },
+  "services": [
+    "AI Strategy & Consultation",
+    "Website Development",
+    "Professional Content Creation",
+    "AI Education Programs",
+    "Strategic Planning",
+    "Content Generation Services"
+  ],
+  "github": {
+    "username": "mosesofelgin",
+    "url": "https://github.com/mosesofelgin",
+    "repos": [
+      "same-page",
+      "moses-digital-engine",
+      "bhm-bingo-showcase",
+      "care",
+      "care-for-youth-landing-page",
+      "mosesmusic"
+    ]
+  },
+  "meta": {
+    "version": "1.0.0",
+    "lastBuild": "2026-03-05T00:00:00Z",
+    "engine": "Moses Digital Engine"
+  }
+}
