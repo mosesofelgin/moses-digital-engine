@@ -1,5 +1,6 @@
 /* HUD Status Bar — persistent bottom bar showing system status
  * Design: Obsidian Data-Stream | Accent: #00FF41 | Font: Space Mono
+ * P2: 0.5px glow border on top edge
  */
 import { useEffect, useState } from "react";
 
@@ -25,9 +26,17 @@ export default function HudStatusBar({ activeSection }: { activeSection: string 
   const timestamp = time.toISOString().slice(0, 19).replace("T", " ");
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 h-7 bg-[#0A0A0A]/95 backdrop-blur-sm border-t border-[#00FF41]/20 font-mono text-[11px] text-[#8A8A8A] flex items-center px-4 gap-6">
+    <div
+      className="fixed bottom-0 left-0 right-0 z-50 h-7 bg-[#0A0A0A]/95 backdrop-blur-sm font-mono text-[11px] text-[#8A8A8A] flex items-center px-4 gap-6"
+      style={{
+        borderTop: "1px solid rgba(0, 255, 65, 0.2)",
+        boxShadow: "0 -2px 8px rgba(0, 255, 65, 0.03)",
+      }}
+      role="status"
+      aria-label="System status bar"
+    >
       <span className="flex items-center gap-1.5">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#00FF41] status-live" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#00FF41] status-live" aria-hidden="true" />
         <span className="text-[#00FF41]">SYS.ONLINE</span>
       </span>
       <span className="hidden sm:inline">

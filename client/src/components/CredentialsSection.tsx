@@ -1,13 +1,14 @@
 /* Credentials Section — Identity bridge between Moses and William
  * Design: Obsidian Data-Stream | Accent: #00FF41 | Font: Space Mono
- * Shows the dual identity, MIT credentials, discography, and services
+ * P2: 0.5px glow borders, 200ms transitions
+ * P1: GitHub proof mirror — direct link to active repo
  */
 import { motion } from "framer-motion";
 import { MANIFEST } from "@/lib/manifest";
 
 export default function CredentialsSection() {
   return (
-    <section id="credentials" className="relative py-24 sm:py-32 overflow-hidden">
+    <section id="credentials" className="relative py-24 sm:py-32 overflow-hidden" role="region" aria-label="System Profile and Credentials">
       <div className="absolute inset-0 bg-[#0A0A0A]" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
@@ -33,17 +34,20 @@ export default function CredentialsSection() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="border border-[#00FF41]/15 bg-[#050505] p-6 relative"
+              className="glow-border bg-[#050505] p-6 relative"
             >
-              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40" />
-              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40" />
+              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40" aria-hidden="true" />
+              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40" aria-hidden="true" />
 
               <div className="flex items-start gap-6">
                 <div className="w-20 h-20 border border-[#00FF41]/20 overflow-hidden flex-shrink-0">
                   <img
                     src="https://d2xsxph8kpxj0f.cloudfront.net/310519663298995484/U6HsdytG8m7XV6mdwJ3Apu/moses-identity-hero_7d06be0d.png"
-                    alt="Moses"
+                    alt="Moses — William Thomas Gibson II"
                     className="w-full h-full object-cover object-top"
+                    width={80}
+                    height={80}
+                    loading="lazy"
                   />
                 </div>
                 <div>
@@ -81,10 +85,10 @@ export default function CredentialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="border border-[#00FF41]/15 bg-[#050505] p-6 relative"
+              className="glow-border bg-[#050505] p-6 relative"
             >
-              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40" />
-              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40" />
+              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40" aria-hidden="true" />
+              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40" aria-hidden="true" />
 
               <span className="font-mono text-[10px] text-[#00FF41]/50 tracking-widest uppercase block mb-3">
                 CERTIFICATION
@@ -103,10 +107,10 @@ export default function CredentialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="border border-[#00FF41]/15 bg-[#050505] p-6 relative"
+              className="glow-border bg-[#050505] p-6 relative"
             >
-              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40" />
-              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40" />
+              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40" aria-hidden="true" />
+              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40" aria-hidden="true" />
 
               <span className="font-mono text-[10px] text-[#00FF41]/50 tracking-widest uppercase block mb-4">
                 SERVICES
@@ -114,7 +118,7 @@ export default function CredentialsSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {MANIFEST.services.map((service, i) => (
                   <div key={i} className="flex items-center gap-2 font-mono text-xs text-[#8A8A8A]">
-                    <span className="text-[#00FF41]/40">→</span>
+                    <span className="text-[#00FF41]/40" aria-hidden="true">→</span>
                     <span>{service}</span>
                   </div>
                 ))}
@@ -130,10 +134,10 @@ export default function CredentialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.15 }}
-              className="border border-[#00FF41]/15 bg-[#050505] p-6 relative"
+              className="glow-border bg-[#050505] p-6 relative"
             >
-              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40" />
-              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40" />
+              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40" aria-hidden="true" />
+              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40" aria-hidden="true" />
 
               <span className="font-mono text-[10px] text-[#00FF41]/50 tracking-widest uppercase block mb-4">
                 CATALOGUE
@@ -142,7 +146,7 @@ export default function CredentialsSection() {
                 {MANIFEST.catalogue.map((item, i) => (
                   <div key={i} className="flex items-center justify-between font-mono text-xs border-b border-[#00FF41]/5 pb-2 last:border-0">
                     <div className="flex items-center gap-3">
-                      <span className="text-[#00FF41]/30 w-4">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="text-[#00FF41]/30 w-4" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                       <span className="text-[#E0E0E0]">{item.title}</span>
                     </div>
                     <div className="flex items-center gap-3">
@@ -156,16 +160,16 @@ export default function CredentialsSection() {
               </div>
             </motion.div>
 
-            {/* GitHub repos */}
+            {/* GitHub repos — P1: Direct proof mirror */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.25 }}
-              className="border border-[#00FF41]/15 bg-[#050505] p-6 relative"
+              className="glow-border bg-[#050505] p-6 relative"
             >
-              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40" />
-              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40" />
+              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40" aria-hidden="true" />
+              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40" aria-hidden="true" />
 
               <div className="flex items-center justify-between mb-4">
                 <span className="font-mono text-[10px] text-[#00FF41]/50 tracking-widest uppercase">
@@ -175,7 +179,7 @@ export default function CredentialsSection() {
                   href={MANIFEST.github.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[10px] text-[#00FF41]/60 hover:text-[#00FF41] transition-colors"
+                  className="font-mono text-[10px] text-[#00FF41]/60 hover:text-[#00FF41] transition-colors duration-200 min-h-[44px] sm:min-h-0 flex items-center"
                 >
                   @{MANIFEST.github.username} →
                 </a>
@@ -187,10 +191,15 @@ export default function CredentialsSection() {
                     href={`${MANIFEST.github.url}/${repo}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 font-mono text-xs text-[#8A8A8A] hover:text-[#00FF41] transition-colors group"
+                    className="flex items-center gap-3 font-mono text-xs text-[#8A8A8A] hover:text-[#00FF41] transition-colors duration-200 group min-h-[44px] sm:min-h-0"
                   >
-                    <span className="text-[#00FF41]/30 group-hover:text-[#00FF41]/60">&lt;/&gt;</span>
+                    <span className="text-[#00FF41]/30 group-hover:text-[#00FF41]/60" aria-hidden="true">&lt;/&gt;</span>
                     <span>{repo}</span>
+                    {repo === "moses-digital-engine" && (
+                      <span className="ml-auto text-[10px] text-[#00FF41]/40 tracking-wider border border-[#00FF41]/20 px-1.5 py-0.5">
+                        THIS SITE
+                      </span>
+                    )}
                   </a>
                 ))}
               </div>
@@ -202,18 +211,20 @@ export default function CredentialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="border border-[#00FF41]/15 overflow-hidden relative"
+              className="glow-border overflow-hidden relative"
             >
-              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40 z-10" />
-              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40 z-10" />
+              <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#00FF41]/40 z-10" aria-hidden="true" />
+              <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#00FF41]/40 z-10" aria-hidden="true" />
               <img
                 src="https://d2xsxph8kpxj0f.cloudfront.net/310519663298995484/U6HsdytG8m7XV6mdwJ3Apu/william-innovation-01_01eb7d11.png"
                 alt="William Thomas Gibson II — The Strategist"
                 className="w-full h-64 object-cover object-top"
                 loading="lazy"
+                width={600}
+                height={256}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-4">
+              <div className="absolute bottom-0 left-0 right-0 p-4 bg-black/40 backdrop-blur-sm">
                 <span className="font-mono text-[10px] text-[#00FF41]/50 tracking-widest">
                   THE STRATEGIST — GOLDEN HOUR
                 </span>
